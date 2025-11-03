@@ -5,16 +5,16 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-base-100 shadow-md px-6 py-4 sticky top-0 z-50">
-      <div className="flex items-center justify-between">
-        {/* Logo */}
-        <p className="text-3xl flex font-bold items-center">
-          <Box className="size-8 text-accent " />
+    <nav className="bg-base-100 shadow-md px-4 py-4 sticky top-0 z-50 w-full overflow-x-hidden">
+      <div className="flex items-center justify-between max-w-7xl mx-auto">
+        {/* --- Logo --- */}
+        <p className="text-2xl sm:text-3xl flex font-bold items-center whitespace-nowrap">
+          <Box className="size-7 sm:size-8 text-accent mr-1" />
           NOVA<span className="text-accent">STREAM</span>
-          <sup className="text-xs">Productions</sup>
+          <sup className="text-xs ml-1">Productions</sup>
         </p>
 
-        {/* Menu pour les écrans moyens et grands */}
+        {/* --- Menu pour écrans moyens et grands --- */}
         <ul className="hidden md:flex text-lg font-semibold space-x-4">
           <li className="btn btn-ghost">
             <a href="#Accueil">Accueil</a>
@@ -36,72 +36,36 @@ const Navbar = () => {
           </li>
         </ul>
 
-        {/* Icône menu pour petits écrans */}
+        {/* --- Icône menu pour petits écrans --- */}
         <button
           className="md:hidden text-accent focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
-      {/* Menu déroulant sur petits écrans */}
+      {/* --- Menu déroulant sur petits écrans --- */}
       {isOpen && (
-        <ul className="flex flex-col mt-4 space-y-2 text-lg font-semibold md:hidden animate-slideDown">
-          <li>
-            <a
-              href="#Accueil"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Accueil
-            </a>
-          </li>
-          <li>
-            <a
-              href="#services"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Services
-            </a>
-          </li>
-          <li>
-            <a
-              href="#actualites"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Actualités
-            </a>
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Portfolio
-            </a>
-          </li>
-          <li>
-            <a
-              href="#equipe"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Équipe
-            </a>
-          </li>
-          <li>
-            <a
-              href="#footer"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-2 rounded-lg hover:bg-base-300"
-            >
-              Contact
-            </a>
-          </li>
+        <ul className="flex flex-col mt-4 space-y-2 text-lg font-semibold md:hidden animate-slideDown w-full px-2">
+          {[
+            ["#Accueil", "Accueil"],
+            ["#services", "Services"],
+            ["#actualites", "Actualités"],
+            ["#portfolio", "Portfolio"],
+            ["#equipe", "Équipe"],
+            ["#footer", "Contact"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                href={href}
+                onClick={() => setIsOpen(false)}
+                className="block w-full px-3 py-2 rounded-lg hover:bg-base-300 text-center"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
       )}
     </nav>
