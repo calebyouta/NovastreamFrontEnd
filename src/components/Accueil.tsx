@@ -60,7 +60,7 @@ const Accueil = () => {
             <img
               src={img1}
               alt="image 1"
-              className="w-52 h-52 border-4 border-accent object-cover shadow-xl"
+              className="w-48 h-48 border-4 border-accent object-cover shadow-xl"
               style={{
                 borderRadius: "30% 70% 70% 30% / 67% 62% 35% 33%",
               }}
@@ -68,7 +68,7 @@ const Accueil = () => {
             <img
               src={img2}
               alt="image 2"
-              className="w-52 h-52 border-4 border-accent object-cover shadow-xl"
+              className="w-48 h-48 border-4 border-accent object-cover shadow-xl"
               style={{
                 borderRadius: "30% 70% 70% 30% / 67% 62% 38% 33%",
               }}
@@ -79,7 +79,7 @@ const Accueil = () => {
             <img
               src={img3}
               alt="image 3"
-              className="w-52 h-52 border-4 border-accent object-cover shadow-xl mx-auto"
+              className="w-48 h-48 border-4 border-accent object-cover shadow-xl mx-auto"
               style={{
                 borderRadius: "30% 70% 70% 30% / 67% 62% 38% 33%",
               }}
