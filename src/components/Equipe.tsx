@@ -8,6 +8,13 @@ import {
   default as img5,
 } from "../assets/moi.jpg";
 import Title from "./Title";
+type Skill = {
+  id: number;
+  name: string;
+  role: string;
+  desc: string;
+  image: string;
+};
 
 const skills = [
   {
@@ -48,7 +55,7 @@ const skills = [
 ];
 
 const Equipe = () => {
-  const [selectedSkill, setSelectedSkill] = useState(null);
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
 
   return (
     <div id="equipe" className="relative">

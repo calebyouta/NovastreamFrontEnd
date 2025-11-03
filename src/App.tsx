@@ -1,7 +1,8 @@
 import Accueil from "./components/Accueil";
 import Actualités from "./components/Actualités";
 import Equipe from "./components/Equipe";
-import Footer from "./components/footer";
+
+import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Services from "./components/Services";
 
